@@ -1,290 +1,864 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>House of Good Vibes - Roatan</title>
-  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;700&display=swap" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Good Vibes House | Breezy Jungle Hilltop Living in Roatán</title>
+
+  <!-- Google Fonts: Playfair Display & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            jungle: {
+              DEFAULT: '#1B3B2B',
+              light: '#244F39',
+              dark: '#0F2319',
+            },
+            terracotta: {
+              DEFAULT: '#C06C47',
+              light: '#D98A68',
+              dark: '#A55836',
+            },
+            sand: '#F7F3EB',
+            sage: {
+              DEFAULT: '#E5DEC9',
+              dark: '#D2C8AE',
+            },
+            charcoal: '#1E2A23',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
   <style>
-    body {
-      font-family: 'Raleway', sans-serif;
-      background-color: #f0f8f7;
-      color: #2c3e50;
-      margin: 0;
-      padding: 0;
-      line-height: 1.6;
+    /* Subtle background pattern for hero depth */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 80% 20%, rgba(192, 108, 71, 0.18), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(36, 79, 57, 0.55), transparent 50%),
+        linear-gradient(180deg, #0F2319 0%, #1B3B2B 100%);
     }
-    header, footer {
-      background-color: #4db6ac;
-      color: white;
-      text-align: center;
-      padding: 1.5rem 1rem;
-      position: relative;
-      overflow: visible;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
+    /* Smooth custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
     }
-    /* Container to hold slideshow, title, and video */
-    .header-content {
-      max-width: 900px;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
     }
-    /* Slideshow on the left */
-    .slideshow-corner {
-      flex-shrink: 0;
-      width: 200px;
-      height: 130px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      overflow: hidden;
-      position: relative;
+    ::-webkit-scrollbar-thumb {
+      background: #1B3B2B;
+      border-radius: 9999px;
     }
-    .slideshow-corner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: absolute;
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-      top: 0;
-      left: 0;
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C06C47;
     }
-    .slideshow-corner img.active {
-      opacity: 1;
-    }
-    /* Title and subtitle container */
-    .title-container {
-      flex-grow: 1;
-      text-align: center;
-      color: white;
-    }
-    .title-container h1 {
-      margin: 0;
-      font-weight: 700;
-      font-size: 2rem;
-      line-height: 1.2;
-    }
-    .title-container p {
-      margin: 0;
-      font-weight: 300;
-      font-size: 1rem;
-    }
-    /* Video on the right */
-    .video-corner {
-      flex-shrink: 0;
-      width: 200px;
-      height: 130px;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      overflow: hidden;
-    }
-    .video-corner iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-    @media (max-width: 700px) {
-      header {
-        flex-wrap: wrap;
-        padding: 1rem;
-      }
-      .header-content {
-        flex-direction: column;
-        gap: 15px;
-      }
-      .slideshow-corner,
-      .video-corner {
-        width: 90vw;
-        height: 150px;
-      }
-      .title-container h1 {
-        font-size: 1.6rem;
-      }
-      .title-container p {
-        font-size: 0.9rem;
-      }
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 2rem auto;
-      padding: 0 1rem;
-    }
-    h2 {
-      text-align: center;
-    }
-    .section {
-      margin: 2rem 0;
-    }
-    .calendar {
-      background: white;
-      border: 1px solid #ccc;
-      padding: 1rem;
-      text-align: center;
-    }
-    .whatsapp {
-      display: block;
-      width: fit-content;
-      margin: 1rem auto;
-      padding: 0.5rem 1rem;
-      background-color: #25D366;
-      color: white;
-      text-decoration: none;
-      border-radius: 5px;
-      font-weight: bold;
-    }
-    form {
-      background-color: #ffffff;
-      padding: 1rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    }
-    form input, form textarea {
-      width: 100%;
-      margin-bottom: 1rem;
-      padding: 0.5rem;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-    }
-    form button, .paypal-btn {
-      background-color: #4db6ac;
-      color: white;
-      padding: 0.7rem 1.2rem;
-      border: none;
-      border-radius: 4px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .paypal {
-      text-align: center;
-      margin-top: 2rem;
-    }
-
-    /* Remove old fixed corner styles */
   </style>
 </head>
+<body class="bg-sand text-charcoal font-sans antialiased selection:bg-terracotta/25 selection:text-jungle-dark">
 
-<body>
+  <!-- ==================== 1. STICKY NAVIGATION HEADER ==================== -->
+  <header class="sticky top-0 z-50 bg-jungle-dark/90 backdrop-blur-md border-b border-sand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group shrink-0">
+        <div class="w-10 h-10 rounded-full bg-terracotta/20 border border-terracotta-light/40 flex items-center justify-center text-terracotta-light group-hover:bg-terracotta group-hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20.25h13.5V9.75M9.75 20.25v-5.25h4.5v5.25" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-serif text-lg sm:text-xl font-semibold text-white tracking-tight">Good Vibes House</span>
+          <span class="block text-[11px] uppercase tracking-[0.18em] text-sand/65">Roatán, Honduras</span>
+        </div>
+      </a>
 
-  <header>
-    <div class="header-content">
-      <div class="slideshow-corner">
-        <img src="images/apt1/porch.jpg" class="active" />
-        <img src="images/apt1/bedroom.jpg" />
-        <img src="images/apt1/firepit.jpg" />
-        <img src="images/apt1/bathroom.jpg" />
-        <img src="images/apt1/outside.jpg" />
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-sand/85">
+        <a href="#units" class="hover:text-terracotta-light transition-colors">Units</a>
+        <a href="#amenities" class="hover:text-terracotta-light transition-colors">Amenities</a>
+        <a href="#location" class="hover:text-terracotta-light transition-colors">Location</a>
+        <a href="#notes" class="hover:text-terracotta-light transition-colors">Early Stays</a>
+        <a href="#hosts" class="hover:text-terracotta-light transition-colors">Hosts</a>
+        <a href="#booking" class="hover:text-terracotta-light transition-colors">Booking</a>
+      </nav>
+
+      <!-- Header CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#booking"
+          class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all"
+        >
+          <span>Check Dates</span>
+          <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <button
+          type="button"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          class="md:hidden p-2 rounded-full text-sand/85 hover:bg-sand/10 transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
+    </div>
 
-      <div class="title-container">
-        <h1>House of Good Vibes</h1>
-        <p>Your serene jungle stay near West End, Roatan - $75 a night</p>
-      </div>
-
-      <div class="video-corner">
-        <iframe src="https://www.youtube.com/embed/PTR8Uo9JMVc?autoplay=1&mute=1&loop=1&playlist=PTR8Uo9JMVc" allow="autoplay; encrypted-media" allowfullscreen></iframe>
-      </div>
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-jungle-dark border-t border-sand/10 px-4 py-4 space-y-2">
+      <a href="#units" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Units</a>
+      <a href="#amenities" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Amenities</a>
+      <a href="#location" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Location</a>
+      <a href="#notes" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Early Stays</a>
+      <a href="#hosts" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Hosts</a>
+      <a href="#booking" class="block px-4 py-2.5 rounded-xl text-sand/90 hover:bg-sand/10 font-medium transition-colors">Booking &amp; Rates</a>
     </div>
   </header>
 
-  <div class="container">
-    <div class="section">
-      <p>Nestled in 3 acres of maintained jungle, our <strong>two separate private 1-bedroom units</strong> offer a quiet vibe just minutes from West End's Half Moon Bay. Each unit includes a kitchen, bathroom, solar power, backup generator, jungle deck, and natural breezes.</p>
-      <p>Relax around the bonfire & grill, enjoy beautiful views, and easily access Roatan’s top experiences. We can help book tours, zip lines, fishing charters, and more. Art, music, volunteering — all welcome at the House of Good Vibes!</p>
+  <main id="top">
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden hero-glow text-white">
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7">
+            <!-- Eyebrow badge -->
+            <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sand/10 border border-sand/20 backdrop-blur-sm text-xs sm:text-sm font-medium tracking-wide text-sand mb-6">
+              <span class="w-2 h-2 rounded-full bg-terracotta-light animate-pulse shrink-0"></span>
+              <span>Good Vibes House &bull; Above the Ball Field &amp; PetroSun &bull; West End Road</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.1] tracking-tight text-white mb-6">
+              Breezy jungle hilltop living&mdash;steps from <span class="italic text-terracotta-light font-normal">pickleball</span> &amp; Half Moon Bay.
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="text-base sm:text-lg text-sand/85 leading-relaxed max-w-2xl mb-8 font-light">
+              Tucked in 3 maintained acres of jungle right up the hill from PetroSun—leading straight to West End—and a brief walk down to the ball field, sand volleyball, and pickleball courts. Two private 1-bedroom apartments (<strong class="font-semibold text-white">GVE &mdash; Good Vibes East</strong> &amp; <strong class="font-semibold text-white">GVW &mdash; Good Vibes West</strong>) with solar power, backup generator, a shared communal jungle deck, and bonfire nights under the fireflies.
+            </p>
+
+            <!-- Dual CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+              <a
+                href="#booking"
+                class="inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-dark text-white font-semibold px-7 py-4 rounded-full shadow-lg hover:shadow-xl transition-all text-base"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>Check Dates on WhatsApp</span>
+              </a>
+              <a
+                href="#units"
+                class="inline-flex items-center justify-center gap-2 bg-sand/10 hover:bg-sand/20 border border-sand/30 text-white font-medium px-7 py-4 rounded-full backdrop-blur-sm transition-all text-base"
+              >
+                <span>Explore the Units</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </div>
+
+            <!-- 4-Item Spec Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-sand/15">
+              <div class="bg-sand/5 border border-sand/10 rounded-2xl px-4 py-3.5 backdrop-blur-sm">
+                <span class="block text-xl sm:text-2xl font-serif font-semibold text-white">$75</span>
+                <span class="text-xs text-sand/70">per night</span>
+              </div>
+              <div class="bg-sand/5 border border-sand/10 rounded-2xl px-4 py-3.5 backdrop-blur-sm">
+                <span class="block text-xl sm:text-2xl font-serif font-semibold text-white">3 Nights</span>
+                <span class="text-xs text-sand/70">minimum ($225)</span>
+              </div>
+              <div class="bg-sand/5 border border-sand/10 rounded-2xl px-4 py-3.5 backdrop-blur-sm">
+                <span class="block text-xl sm:text-2xl font-serif font-semibold text-white">Solar + Gen</span>
+                <span class="text-xs text-sand/70">backup power</span>
+              </div>
+              <div class="bg-sand/5 border border-sand/10 rounded-2xl px-4 py-3.5 backdrop-blur-sm">
+                <span class="block text-xl sm:text-2xl font-serif font-semibold text-white">2 Guests</span>
+                <span class="text-xs text-sand/70">max per unit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Framed Hero Card -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border border-sand/20 shadow-2xl bg-jungle">
+              <img
+                src="1000047593.webp"
+                alt="Good Vibes House exterior and shaded porch surrounded by tropical trees on Roatán"
+                class="w-full h-80 sm:h-96 lg:h-[460px] object-cover object-center block"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x600/1B3B2B/F7F3EB?text=Good+Vibes+House';"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-jungle-dark/95 via-jungle-dark/55 to-transparent px-6 py-5">
+                <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-light mb-1">Good Vibes House</span>
+                <span class="block text-sm sm:text-base text-sand/95 font-medium">Shaded porch &amp; tropical hillside setting on Roatán</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE UNITS SHOWCASE ==================== -->
+    <section id="units" class="py-20 sm:py-24 bg-sand">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Private 1-Bedroom Apartments</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-jungle-dark tracking-tight">
+              Choose your hilltop retreat
+            </h2>
+            <p class="mt-3 text-charcoal/75 text-base leading-relaxed">
+              Two quiet, breezy apartments side by side on our 3-acre jungle property. Both enjoy full access to our spacious 14 &times; 36 ft shared porch facing the ball field and plenty of room under the trees.
+            </p>
+          </div>
+
+          <!-- Unit Switcher Toggle -->
+          <div class="inline-flex p-1.5 rounded-full bg-sage border border-sage-dark/70 self-start md:self-auto" role="tablist" aria-label="Select apartment unit">
+            <button
+              type="button"
+              id="tab-unit-1"
+              onclick="selectUnit(1)"
+              role="tab"
+              aria-selected="true"
+              class="unit-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-jungle text-white shadow-sm"
+            >
+              GVE &mdash; East
+            </button>
+            <button
+              type="button"
+              id="tab-unit-2"
+              onclick="selectUnit(2)"
+              role="tab"
+              aria-selected="false"
+              class="unit-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all text-jungle/80 hover:text-jungle"
+            >
+              GVW &mdash; West
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Unit Showcase Card -->
+        <div class="bg-white rounded-3xl border border-sage-dark/50 shadow-xl overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left Visual Banner -->
+            <div
+              id="unit-visual"
+              class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-between text-white min-h-[300px] lg:min-h-[420px] transition-all duration-500"
+              style="background: linear-gradient(145deg, #1B3B2B 0%, #244F39 55%, #8F4A2C 140%);"
+            >
+              <div class="flex items-center justify-between gap-3">
+                <span id="unit-badge" class="inline-flex items-center px-3.5 py-1 rounded-full bg-sand/15 border border-sand/25 text-xs font-semibold tracking-wider uppercase text-sand">
+                  GVE &bull; 1BR Queen
+                </span>
+                <span class="text-sm font-serif font-semibold text-terracotta-light">$75 / night</span>
+              </div>
+
+              <div class="my-8">
+                <h3 id="unit-title" class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">
+                  GVE &mdash; Good Vibes East
+                </h3>
+                <p id="unit-subtitle" class="text-sand/80 text-sm sm:text-base leading-relaxed">
+                  Breezy queen bedroom, compact full kitchen, and shared access to the 14 &times; 36 ft jungle deck.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-5 border-t border-sand/15 text-center">
+                <div>
+                  <span class="block font-serif text-lg sm:text-xl font-semibold text-white">Queen</span>
+                  <span class="text-[11px] uppercase tracking-wider text-sand/70">Bedroom</span>
+                </div>
+                <div>
+                  <span id="unit-deck-stat" class="block font-serif text-lg sm:text-xl font-semibold text-white">14&times;36 ft</span>
+                  <span class="text-[11px] uppercase tracking-wider text-sand/70">Shared Porch</span>
+                </div>
+                <div>
+                  <span class="block font-serif text-lg sm:text-xl font-semibold text-white">2 Max</span>
+                  <span class="text-[11px] uppercase tracking-wider text-sand/70">Guests</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Details & Amenities -->
+            <div class="lg:col-span-7 p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+              <div>
+                <h4 class="font-serif text-xl sm:text-2xl font-semibold text-jungle-dark mb-4">About this apartment</h4>
+                <p id="unit-desc" class="text-charcoal/80 text-base leading-relaxed mb-5">
+                  A cozy 1-bedroom apartment with a queen bed leading straight to the en-suite bathroom (with a fabric curtain doorway instead of a solid door—no big deal, great for solo travelers or couples). A short hallway with a closet opens up into a small living room and a compact, full kitchen.
+                </p>
+                <div class="bg-sand/80 border border-sage-dark/40 rounded-2xl p-4 sm:p-5 mb-7">
+                  <p id="unit-highlight" class="text-sm text-jungle leading-relaxed">
+                    Enjoy our spacious 14 &times; 36 ft shared porch on the ballfield side for relaxing—and plenty of room to hang out under the trees on the 3-acre property.
+                  </p>
+                </div>
+
+                <!-- Feature Pills Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-2 gap-3 mb-8">
+                  <div class="flex items-center gap-2.5 text-sm text-charcoal/85 bg-sand/50 rounded-xl px-3.5 py-2.5 border border-sage/80">
+                    <span class="text-terracotta font-bold">&bull;</span>
+                    <span>Stove &amp; Oven</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-sm text-charcoal/85 bg-sand/50 rounded-xl px-3.5 py-2.5 border border-sage/80">
+                    <span class="text-terracotta font-bold">&bull;</span>
+                    <span>Full Fridge</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-sm text-charcoal/85 bg-sand/50 rounded-xl px-3.5 py-2.5 border border-sage/80">
+                    <span class="text-terracotta font-bold">&bull;</span>
+                    <span>Microwave</span>
+                  </div>
+                  <div class="flex items-center gap-2.5 text-sm text-charcoal/85 bg-sand/50 rounded-xl px-3.5 py-2.5 border border-sage/80">
+                    <span class="text-terracotta font-bold">&bull;</span>
+                    <span>Water Dispenser</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Row -->
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-6 border-t border-sage">
+                <div>
+                  <span class="block text-xs uppercase tracking-wider text-charcoal/55 font-semibold">Nightly Rate</span>
+                  <span class="font-serif text-2xl font-semibold text-jungle-dark">$75 <span class="text-sm font-sans font-normal text-charcoal/65">/ night &bull; 3-night min</span></span>
+                </div>
+                <button
+                  type="button"
+                  onclick="bookSelectedUnit()"
+                  class="inline-flex items-center justify-center gap-2 bg-jungle hover:bg-jungle-light text-white font-semibold px-7 py-3.5 rounded-full shadow-md hover:shadow-lg transition-all"
+                >
+                  <span>Book This Unit</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.5. NOTES FROM EARLY STAYS ==================== -->
+    <section id="notes" class="py-20 sm:py-24 bg-sand border-b border-sage-dark/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Real Feedback</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-jungle-dark tracking-tight">
+            Notes from Early Stays
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-base leading-relaxed">
+            No fake star ratings—just honest notes from the people who have actually stayed at Good Vibes House, including what we improved along the way.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1: 3-Month Stay -->
+          <article class="bg-white rounded-3xl border border-sage-dark/50 p-7 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <blockquote class="font-serif text-lg text-jungle-dark leading-relaxed mb-6">
+              &ldquo;Loved settling in for three full months up on the hill—it's a genuinely peaceful spot to slow down, catch the breeze on the porch, and really relax.&rdquo;
+            </blockquote>
+            <div class="pt-4 border-t border-sage flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-jungle">3-Month Stay</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-sand text-charcoal/70 border border-sage-dark/40">Family Guest</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Luis -->
+          <article class="bg-white rounded-3xl border border-sage-dark/50 p-7 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <blockquote class="font-serif text-lg text-jungle-dark leading-relaxed mb-6">
+              &ldquo;Loved the setup and having a quiet, comfortable space to unwind after a long trip.&rdquo;
+            </blockquote>
+            <div class="pt-4 border-t border-sage flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-jungle">Luis</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-sand text-charcoal/70 border border-sage-dark/40">After a Long Trip</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Extended Family Visit -->
+          <article class="bg-white rounded-3xl border border-sage-dark/50 p-7 sm:p-8 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <blockquote class="font-serif text-lg text-jungle-dark leading-relaxed mb-6">
+              &ldquo;Had a great, easy stay—happy with the hilltop location, the porches, and being close to everything.&rdquo;
+            </blockquote>
+            <div class="pt-4 border-t border-sage flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-jungle">Extended Family Visit</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-sand text-charcoal/70 border border-sage-dark/40">Lainee's Uncle</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Very First Guest (Transparency Note) -->
+          <article class="bg-sage/35 rounded-3xl border-2 border-terracotta/50 p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-terracotta/15 text-terracotta-dark border border-terracotta/30 mb-4">
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                Transparency Note
+              </span>
+              <blockquote class="font-serif text-lg text-jungle-dark leading-relaxed mb-6">
+                &ldquo;Our very first guest was traveling solo and kindly pointed out that if her partner had been with her, he might have felt a little uncomfortable without a bathroom door—we didn't even have the curtain up yet. We took that to heart, hung a fabric curtain right away, and put it up front in our listing so there are no surprises.&rdquo;
+              </blockquote>
+            </div>
+            <div class="pt-4 border-t border-terracotta/20 flex items-center justify-between gap-3">
+              <span class="text-sm font-semibold text-jungle-dark">Our Very First Guest</span>
+              <span class="text-xs font-medium text-terracotta-dark">Honest Listing Update</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4.75. MEET YOUR HOSTS ==================== -->
+    <section id="hosts" class="py-20 sm:py-24 bg-white border-b border-sage-dark/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Local Insight &amp; Warm Hospitality</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-jungle-dark tracking-tight">
+            Meet Your Hosts: Will &amp; Lainee
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-base leading-relaxed">
+            Staying at Good Vibes House means having grounded, connected hosts right on the island—whether you're looking for tonight's live jam or the kind of local advice only family roots can give.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Host Card 1: Will -->
+          <article class="bg-sand/70 rounded-3xl border border-sage-dark/50 p-7 sm:p-9 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-jungle text-sand flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 18V5l12-2v13M9 18c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3zm12-2c0 1.657-1.343 3-3 3s-3-1.343-3-3 1.343-3 3-3 3 1.343 3 3z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-jungle-dark">Will</h3>
+                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">Live Music &amp; Island Entertainment</p>
+                </div>
+              </div>
+              <p class="text-charcoal/80 text-base leading-relaxed mb-6">
+                Will is a local performing musician who plays out 3 to 4 nights a week around Roatán. If you want to know where the live music, open jams, sunset sets, or best island entertainment are happening on any given night, he's your go-to guide.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-sage-dark/40 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-white text-jungle border border-sage-dark/40">Plays 3–4 nights/week</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-white text-jungle border border-sage-dark/40">Open Jams &amp; Sunset Sets</span>
+            </div>
+          </article>
+
+          <!-- Host Card 2: Lainee -->
+          <article class="bg-sand/70 rounded-3xl border border-sage-dark/50 p-7 sm:p-9 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-4 mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.97-4.43-8-7.79-8-11.25A4.75 4.75 0 0112 6.5a4.75 4.75 0 018 3.25C20 13.21 16.97 16.57 12 21z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-serif text-2xl font-semibold text-jungle-dark">Lainee</h3>
+                  <p class="text-xs font-semibold uppercase tracking-[0.14em] text-terracotta">Deep Roatán Family Roots</p>
+                </div>
+              </div>
+              <p class="text-charcoal/80 text-base leading-relaxed mb-6">
+                With both her mother and grandmother born right here on Roatán and family across the area, Lainee brings genuine island roots. She's an unbeatable local resource for trusted recommendations, hidden gems, and helping you feel right at home from day one.
+              </p>
+            </div>
+            <div class="pt-4 border-t border-sage-dark/40 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-white text-jungle border border-sage-dark/40">Generational Island Roots</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-white text-jungle border border-sage-dark/40">Trusted Local Tips</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE BOOKING & PRICE CALCULATOR ==================== -->
+    <section id="booking" class="py-20 sm:py-24 bg-sand">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2">Direct Booking Inquiry</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-jungle-dark tracking-tight">
+            Check dates &amp; estimate your stay
+          </h2>
+          <p class="mt-3 text-charcoal/75 text-base leading-relaxed">
+            Flat rate of <strong>$75/night</strong> (3-night minimum). Build your inquiry below and send it straight to us on WhatsApp.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-sage-dark/60 shadow-xl overflow-hidden">
+          <div class="p-6 sm:p-10 space-y-8">
+            <!-- Unit & Date Selection Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div>
+                <label for="calc-unit" class="block text-xs font-semibold uppercase tracking-wider text-jungle/80 mb-2">Select Unit</label>
+                <select
+                  id="calc-unit"
+                  onchange="updateCalculation()"
+                  class="w-full rounded-2xl border border-sage-dark bg-sand/40 px-4 py-3.5 text-sm font-medium text-jungle-dark focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta"
+                >
+                  <option value="GVE — Good Vibes East">GVE — Good Vibes East</option>
+                  <option value="GVW — Good Vibes West">GVW — Good Vibes West</option>
+                </select>
+              </div>
+              <div>
+                <label for="calc-checkin" class="block text-xs font-semibold uppercase tracking-wider text-jungle/80 mb-2">Check-in Date</label>
+                <input
+                  type="date"
+                  id="calc-checkin"
+                  onchange="updateCalculation()"
+                  class="w-full rounded-2xl border border-sage-dark bg-sand/40 px-4 py-3.5 text-sm font-medium text-jungle-dark focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta"
+                />
+              </div>
+              <div>
+                <label for="calc-checkout" class="block text-xs font-semibold uppercase tracking-wider text-jungle/80 mb-2">Check-out Date</label>
+                <input
+                  type="date"
+                  id="calc-checkout"
+                  onchange="updateCalculation()"
+                  class="w-full rounded-2xl border border-sage-dark bg-sand/40 px-4 py-3.5 text-sm font-medium text-jungle-dark focus:outline-none focus:ring-2 focus:ring-terracotta/50 focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <!-- Interactive Add-On Cards -->
+            <div>
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-jungle/80">Optional Add-Ons &amp; Requests</span>
+                <span id="selected-addons-summary" class="text-xs text-charcoal/60">None selected yet. Tap any card to include it in your WhatsApp message.</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <button
+                  type="button"
+                  data-addon="Airport Pickup"
+                  onclick="toggleAddon(this)"
+                  class="group text-left p-4 rounded-2xl border-2 border-transparent bg-sand/60 hover:bg-sage/40 transition-all"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="font-semibold text-sm text-jungle-dark">Airport Pickup</span>
+                    <span class="addon-badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-charcoal/70 group-hover:bg-sage transition-colors">+ Add</span>
+                  </div>
+                  <p class="text-xs text-charcoal/70 leading-relaxed">Arrange a smooth ride from RTB straight up the hill.</p>
+                </button>
+
+                <button
+                  type="button"
+                  data-addon="Scooter Rental Info"
+                  onclick="toggleAddon(this)"
+                  class="group text-left p-4 rounded-2xl border-2 border-transparent bg-sand/60 hover:bg-sage/40 transition-all"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="font-semibold text-sm text-jungle-dark">Scooter Rental Info</span>
+                    <span class="addon-badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-charcoal/70 group-hover:bg-sage transition-colors">+ Add</span>
+                  </div>
+                  <p class="text-xs text-charcoal/70 leading-relaxed">Local contacts for easy West End &amp; island exploring.</p>
+                </button>
+
+                <button
+                  type="button"
+                  data-addon="Late Check-out / Local Tips (Free)"
+                  onclick="toggleAddon(this)"
+                  class="group text-left p-4 rounded-2xl border-2 border-transparent bg-sand/60 hover:bg-sage/40 transition-all"
+                >
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="font-semibold text-sm text-jungle-dark">Late Check-out / Tips</span>
+                    <span class="addon-badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-charcoal/70 group-hover:bg-sage transition-colors">+ Add (Free)</span>
+                  </div>
+                  <p class="text-xs text-charcoal/70 leading-relaxed">Request flexible check-out &amp; favorite local spot recs.</p>
+                </button>
+              </div>
+            </div>
+
+            <!-- Payment Method Selector -->
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-jungle/80 mb-3">Preferred Payment Method</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  data-method="WhatsApp Confirm First"
+                  onclick="selectPaymentMethod(this)"
+                  class="pay-btn px-4 py-3 rounded-2xl border-2 border-terracotta bg-sage/40 text-sm font-semibold text-jungle-dark transition-all"
+                >
+                  WhatsApp Confirm First
+                </button>
+                <button
+                  type="button"
+                  data-method="PayPal Deposit"
+                  onclick="selectPaymentMethod(this)"
+                  class="pay-btn px-4 py-3 rounded-2xl border-2 border-sage-dark/60 bg-white text-sm font-medium text-charcoal/80 hover:border-terracotta/50 transition-all"
+                >
+                  PayPal Deposit
+                </button>
+                <button
+                  type="button"
+                  data-method="Zelle"
+                  onclick="selectPaymentMethod(this)"
+                  class="pay-btn px-4 py-3 rounded-2xl border-2 border-sage-dark/60 bg-white text-sm font-medium text-charcoal/80 hover:border-terracotta/50 transition-all"
+                >
+                  Zelle
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Price Breakdown Summary -->
+            <div class="rounded-2xl bg-jungle text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="block text-xs uppercase tracking-[0.18em] text-terracotta-light font-semibold mb-1">Estimated Total</span>
+                <p id="calc-breakdown" class="text-sm text-sand/85">3 nights &times; $75/night &bull; Max 2 guests</p>
+                <p id="calc-warning" class="hidden text-xs text-amber-300 font-medium mt-1"></p>
+              </div>
+              <div class="text-left sm:text-right">
+                <span id="calc-total" class="font-serif text-3xl sm:text-4xl font-semibold text-white">$225</span>
+                <span class="block text-xs text-sand/70">USD (no platform fees)</span>
+              </div>
+            </div>
+
+            <!-- 7-Point Booking Agreement Checkbox -->
+            <label class="flex items-start gap-3 cursor-pointer select-none bg-sand/50 border border-sage-dark/50 rounded-2xl p-4">
+              <input
+                type="checkbox"
+                id="agree-terms"
+                class="mt-0.5 w-5 h-5 rounded border-sage-dark text-terracotta focus:ring-terracotta accent-[#C06C47] shrink-0"
+              />
+              <span class="text-xs sm:text-sm text-charcoal/80 leading-relaxed">
+                I have reviewed the <strong>7-point Booking Agreement</strong> (3-night minimum, 2 guests max per unit, quiet hours, respect for the jungle property, and direct confirmation via WhatsApp).
+              </span>
+            </label>
+
+            <!-- Submit Button & Toast -->
+            <div>
+              <button
+                type="button"
+                onclick="sendWhatsApp()"
+                class="w-full inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-dark text-white font-semibold px-6 py-4 rounded-full shadow-lg hover:shadow-xl transition-all text-base"
+              >
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.26-.29.58-.36.77-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+                </svg>
+                <span>Send Inquiry on WhatsApp (+11-504-3243-6262)</span>
+              </button>
+              <p id="toast-msg" class="hidden mt-4 text-center text-xs sm:text-sm font-medium text-jungle bg-sage/80 border border-sage-dark rounded-xl py-3 px-4"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="bg-jungle-dark text-sand/75 border-t border-sand/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="text-center sm:text-left">
+        <span class="font-serif text-lg font-semibold text-white">Good Vibes House</span>
+        <span class="block text-xs text-sand/60 mt-0.5">Above the Ball Field &amp; PetroSun &bull; West End Road, Roatán, Honduras</span>
+      </div>
+      <div class="text-center sm:text-right text-xs text-sand/65 space-y-1">
+        <p>WhatsApp: <a href="https://wa.me/50432436262" target="_blank" rel="noopener noreferrer" class="text-terracotta-light hover:underline">+11-504-3243-6262</a></p>
+        <p>&copy; <span id="year"></span> Good Vibes House. All rights reserved.</p>
+      </div>
     </div>
+  </footer>
 
-    <div class="section calendar">
-      <h2>Availability</h2>
-      <p>We keep things simple — we usually have a spot for you. Just reach out to confirm your dates.</p>
-    </div>
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const NIGHTLY_RATE = 75;
+    const MIN_NIGHTS = 3;
+    const WHATSAPP_NUMBER = '50432436262';
 
-    <a class="whatsapp" href="https://wa.me/50432436262" target="_blank">Message Us on WhatsApp</a>
+    let activeUnitId = 1;
+    let selectedAddons = [];
+    let selectedPaymentMethod = 'WhatsApp Confirm First';
 
-    <!-- Link to open modal -->
-<p><a href="#" id="openTerms" style="text-decoration: underline; color: blue;">Read Booking Agreement & Terms</a></p>
+    const unitsData = {
+      1: {
+        name: 'GVE — Good Vibes East',
+        badge: 'GVE • 1BR Queen',
+        subtitle: 'Breezy queen bedroom, compact full kitchen, and shared access to the 14 × 36 ft jungle deck.',
+        deckStat: '14×36 ft',
+        desc: 'A cozy 1-bedroom apartment with a queen bed leading straight to the en-suite bathroom (with a fabric curtain doorway instead of a solid door—no big deal, great for solo travelers or couples). A short hallway with a closet opens up into a small living room and a compact, full kitchen (stove/oven, fridge, microwave, and drinking water dispenser).',
+        highlight: 'Enjoy our spacious 14 × 36 ft shared porch on the ballfield side for relaxing—and plenty of room to hang out under the trees on the 3-acre property.',
+        gradient: 'linear-gradient(145deg, #1B3B2B 0%, #244F39 55%, #8F4A2C 140%)'
+      },
+      2: {
+        name: 'GVW — Good Vibes West',
+        badge: 'GVW • 1BR Queen',
+        subtitle: 'Mirror layout facing the west breeze with full kitchen, en-suite bath, and shared jungle deck.',
+        deckStat: '14×36 ft',
+        desc: 'Our west-side 1-bedroom retreat features a comfortable queen bed, en-suite bathroom, closet hallway, cozy living area, and compact full kitchen equipped with stove/oven, refrigerator, microwave, and drinking water dispenser—ideal for solo travelers or couples.',
+        highlight: 'Enjoy full access to the 14 × 36 ft shared ballfield-side porch for relaxing, plenty of room under the trees on the 3-acre property, and bonfire nights under the fireflies.',
+        gradient: 'linear-gradient(145deg, #0F2319 0%, #1B3B2B 55%, #C06C47 145%)'
+      }
+    };
 
-<!-- The Modal -->
-<div id="termsModal" style="display:none; position: fixed; z-index: 1000; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.5);">
-  <div style="background: white; margin: 10% auto; padding: 20px; border-radius: 8px; max-width: 600px; max-height: 70vh; overflow-y: auto;">
-    <h2>House of Good Vibes Booking Agreement</h2>
-    <p>Thank you for choosing to stay with us! To ensure a smooth and enjoyable experience for everyone, please review and agree to the following terms before booking.</p>
-    <ol>
-      <li><strong>Booking & Payment</strong><br>
-          - A non-refundable deposit of $100 is required to secure your reservation.<br>
-          - The minimum stay is 3 nights.<br>
-          - The remaining balance is due upon arrival in cash or approved payment method.</li>
-      <li><strong>Cancellation & Refunds</strong><br>
-          - The deposit is non-refundable.<br>
-          - Cancellations made less than 14 days before arrival will be charged the full amount of the stay.</li>
-      <li><strong>Guest Occupancy</strong><br>
-          - Maximum occupancy is 2 guests per unit.</li>
-      <li><strong>House Rules</strong><br>
-          - No smoking inside the units. Smoking is allowed outside only.<br>
-          - Quiet hours are from 10 PM to 7 AM.<br>
-          - Please keep the property clean and dispose of trash properly.<br>
-          - No pets allowed without prior approval.</li>
-      <li><strong>Liability & Safety</strong><br>
-          - Guests are responsible for their own safety and belongings.<br>
-          - Property owners are not responsible for accidents, injuries, or loss of personal items.</li>
-      <li><strong>Acknowledgement</strong><br>
-          By booking through this website, guests acknowledge they have read, understood, and agree to these terms.</li>
-      <li><strong>Governing Law</strong><br>
-          This agreement is governed by the laws of Honduras.</li>
-    </ol>
-    <button id="closeTerms" style="margin-top: 15px; padding: 8px 15px;">Close</button>
-  </div>
-</div>
-
-<script>
-  document.getElementById('openTerms').onclick = function(e) {
-    e.preventDefault();
-    document.getElementById('termsModal').style.display = 'block';
-  }
-  document.getElementById('closeTerms').onclick = function() {
-    document.getElementById('termsModal').style.display = 'none';
-  }
-  window.onclick = function(event) {
-    if (event.target == document.getElementById('termsModal')) {
-      document.getElementById('termsModal').style.display = 'none';
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
     }
-  }
-</script>
 
+    // Switch Active Unit
+    function selectUnit(id) {
+      activeUnitId = id;
+      const data = unitsData[id];
+      document.getElementById('unit-title').textContent = data.name;
+      document.getElementById('unit-badge').textContent = data.badge;
+      document.getElementById('unit-subtitle').textContent = data.subtitle;
+      document.getElementById('unit-deck-stat').textContent = data.deckStat;
+      document.getElementById('unit-desc').textContent = data.desc;
+      document.getElementById('unit-highlight').textContent = data.highlight;
+      document.getElementById('unit-visual').style.background = data.gradient;
 
-    <div class="paypal-info" style="text-align:center; margin-bottom:1rem; font-style: italic; color: #555;">
-  Minimum stay is 3 nights. A non-refundable $100 deposit secures your booking.<br/>
-  Remaining balance is due upon arrival.
-</div>
+      [1, 2].forEach(num => {
+        const tab = document.getElementById(`tab-unit-${num}`);
+        const isActive = num === id;
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        tab.className = isActive
+          ? 'unit-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-jungle text-white shadow-sm'
+          : 'unit-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all text-jungle/80 hover:text-jungle';
+      });
+    }
 
-<div class="paypal">
-  <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_blank">
-    <input type="hidden" name="cmd" value="_xclick">
-    <input type="hidden" name="business" value="williamblackbeardthepirate@gmail.com">
-    <input type="hidden" name="item_name" value="House of Good Vibes Booking Deposit">
-    <input type="hidden" name="amount" value="100.00">
-    <input type="hidden" name="currency_code" value="USD">
-    <input type="hidden" name="return" value="https://www.goodvibesroatan.com/thank-you.html">
-    <input type="submit" class="paypal-btn" value="Pay $100 Deposit via PayPal">
-  </form>
-</div>
+    // Pre-select unit and scroll to booking calculator
+    function bookSelectedUnit() {
+      document.getElementById('calc-unit').value = unitsData[activeUnitId].name;
+      updateCalculation();
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
 
+    // Toggle Optional Add-Ons
+    function toggleAddon(btn) {
+      const name = btn.getAttribute('data-addon');
+      const badge = btn.querySelector('.addon-badge');
+      const idx = selectedAddons.indexOf(name);
+      if (idx > -1) {
+        selectedAddons.splice(idx, 1);
+        btn.classList.remove('border-terracotta', 'bg-sage/50');
+        btn.classList.add('border-transparent', 'bg-sand/60');
+        badge.textContent = name.includes('Free') ? '+ Add (Free)' : '+ Add';
+        badge.className = 'addon-badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white text-charcoal/70 group-hover:bg-sage transition-colors';
+      } else {
+        selectedAddons.push(name);
+        btn.classList.remove('border-transparent', 'bg-sand/60');
+        btn.classList.add('border-terracotta', 'bg-sage/50');
+        badge.textContent = '✓ Added';
+        badge.className = 'addon-badge text-[11px] font-semibold px-2.5 py-1 rounded-full bg-terracotta text-white transition-colors';
+      }
 
-    <div class="section">
-      <h2>Contact Us</h2>
-      <form action="https://formspree.io/f/mgvyaayj" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required/>
-        <input type="email" name="email" placeholder="Your Email" required/>
-        <textarea name="message" placeholder="Your Message" required></textarea>
-        <button type="submit">Send</button>
-      </form>
-    </div>
-  </div>
+      const summary = document.getElementById('selected-addons-summary');
+      summary.textContent = selectedAddons.length === 0
+        ? 'None selected yet. Tap any card to include it in your WhatsApp message.'
+        : selectedAddons.join(' • ');
+      updateCalculation();
+    }
 
+    // Select Payment Method
+    function selectPaymentMethod(btn) {
+      selectedPaymentMethod = btn.getAttribute('data-method');
+      document.querySelectorAll('.pay-btn').forEach(el => {
+        el.className = 'pay-btn px-4 py-3 rounded-2xl border-2 border-sage-dark/60 bg-white text-sm font-medium text-charcoal/80 hover:border-terracotta/50 transition-all';
+      });
+      btn.className = 'pay-btn px-4 py-3 rounded-2xl border-2 border-terracotta bg-sage/40 text-sm font-semibold text-jungle-dark transition-all';
+    }
+
+    // Live Price Calculation
+    function getNightCount() {
+      const checkinVal = document.getElementById('calc-checkin').value;
+      const checkoutVal = document.getElementById('calc-checkout').value;
+      if (!checkinVal || !checkoutVal) return MIN_NIGHTS;
+      const start = new Date(checkinVal + 'T00:00:00');
+      const end = new Date(checkoutVal + 'T00:00:00');
+      const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+      return diff;
+    }
+
+    function updateCalculation() {
+      const rawNights = getNightCount();
+      const warning = document.getElementById('calc-warning');
+      const effectiveNights = Math.max(rawNights, MIN_NIGHTS);
+
+      if (rawNights < MIN_NIGHTS) {
+        warning.textContent = `Minimum stay is ${MIN_NIGHTS} nights ($${MIN_NIGHTS * NIGHTLY_RATE}). Showing minimum estimate.`;
+        warning.classList.remove('hidden');
+      } else {
+        warning.classList.add('hidden');
+      }
+
+      const total = effectiveNights * NIGHTLY_RATE;
+      document.getElementById('calc-total').textContent = `$${total.toLocaleString()}`;
+      document.getElementById('calc-breakdown').textContent =
+        `${effectiveNights} nights × $${NIGHTLY_RATE}/night • Max 2 guests`;
+    }
+
+    // Build WhatsApp Message & Show Toast
+    function sendWhatsApp() {
+      const unit = document.getElementById('calc-unit').value;
+      const checkin = document.getElementById('calc-checkin').value;
+      const checkout = document.getElementById('calc-checkout').value;
+      const nights = Math.max(getNightCount(), MIN_NIGHTS);
+      const total = nights * NIGHTLY_RATE;
+      const agreed = document.getElementById('agree-terms').checked;
+
+      const addonsText = selectedAddons.length > 0
+        ? `\nInterested add-ons: ${selectedAddons.join(', ')}.`
+        : '';
+      const termsText = agreed
+        ? '\nAgreement: Reviewed 7-point Booking Agreement.'
+        : '';
+
+      const message =
+        `Hi Good Vibes House! I'd like to check availability:\n` +
+        `Unit: ${unit}\n` +
+        `Dates: ${checkin} to ${checkout} (${nights} nights)\n` +
+        `Estimated Total: $${total} ($${NIGHTLY_RATE}/night)\n` +
+        `Preferred Payment: ${selectedPaymentMethod}` +
+        addonsText +
+        termsText;
+
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = 'Opening WhatsApp with your booking inquiry details!';
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 6000);
+    }
+
+    // Initialize Default Dates (Today + 7 days, 3-night minimum)
+    function initDates() {
+      const checkin = document.getElementById('calc-checkin');
+      const checkout = document.getElementById('calc-checkout');
+      const start = new Date();
+      start.setDate(start.getDate() + 7);
+      const end = new Date(start);
+      end.setDate(start.getDate() + MIN_NIGHTS);
+      checkin.value = start.toISOString().split('T')[0];
+      checkout.value = end.toISOString().split('T')[0];
+      document.getElementById('year').textContent = new Date().getFullYear();
+      updateCalculation();
+    }
+
+    window.addEventListener('DOMContentLoaded', initDates);
+  </script>
 </body>
 </html>
