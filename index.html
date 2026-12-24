@@ -639,7 +639,15 @@
                 I have reviewed the <strong>7-point Booking Agreement</strong> (3-night minimum, 2 guests max per unit, quiet hours, respect for the jungle property, and direct confirmation via WhatsApp).
               </span>
             </label>
-
+<div class="mb-4 text-center">
+  <button
+    type="button"
+    onclick="openAgreementModal()"
+    class="text-sm font-medium text-terracotta hover:text-terracotta-dark underline underline-offset-4 transition-colors"
+  >
+    Read the 7-Point Booking Agreement
+  </button>
+</div>
             <!-- Submit Button & Toast -->
             <div>
               <button
@@ -860,5 +868,59 @@
 
     window.addEventListener('DOMContentLoaded', initDates);
   </script>
+  <!-- 7-Point Booking Agreement Modal -->
+<div
+  id="agreement-modal"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-jungle-dark/70 backdrop-blur-sm"
+  onclick="if(event.target === this) closeAgreementModal()"
+>
+  <div class="relative w-full max-w-lg max-h-[85vh] overflow-y-auto bg-sand text-charcoal rounded-3xl shadow-2xl border border-sand/40 p-6 sm:p-8">
+    <button
+      type="button"
+      onclick="closeAgreementModal()"
+      aria-label="Close agreement"
+      class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sage/60 hover:bg-sage text-jungle flex items-center justify-center font-bold transition-colors"
+    >
+      &times;
+    </button>
+
+    <h3 class="font-serif text-2xl font-semibold text-jungle mb-1">
+      7-Point Booking Agreement
+    </h3>
+    <p class="text-xs text-charcoal/70 mb-5">
+      Please review before confirming your stay at Good Vibes House.
+    </p>
+
+    <ol class="space-y-3 text-sm leading-relaxed list-decimal list-inside">
+      <li><strong>Minimum Stay &amp; Rate:</strong> $75/night, 3-night minimum ($225), max 2 guests per unit.</li>
+      <li><strong>Check-In / Check-Out:</strong> Coordinated directly via WhatsApp prior to arrival.</li>
+      <li><strong>Power &amp; Water Conservation:</strong> Off-grid solar with backup generator—please conserve power and water.</li>
+      <li><strong>Bathroom Doorway:</strong> Both units have a fabric curtain doorway to the en-suite bathroom rather than a solid door.</li>
+      <li><strong>Quiet Hours &amp; Property Respect:</strong> Respect our 3-acre jungle hillside, neighbors, and shared 14 &times; 36 ft porch.</li>
+      <li><strong>No Smoking Inside:</strong> Outdoors only; please use provided ashtrays.</li>
+      <li><strong>Cancellation &amp; Deposit:</strong> Dates are held once confirmed on WhatsApp and deposit is received.</li>
+    </ol>
+
+    <button
+      type="button"
+      onclick="closeAgreementModal()"
+      class="mt-6 w-full bg-terracotta hover:bg-terracotta-dark text-white font-semibold py-3 rounded-full shadow-md transition-all"
+    >
+      Got It / Close
+    </button>
+  </div>
+</div>
+
+<script>
+  function openAgreementModal() {
+    document.getElementById('agreement-modal').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAgreementModal() {
+    document.getElementById('agreement-modal').classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+</script>
 </body>
 </html>
